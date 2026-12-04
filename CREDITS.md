@@ -4,7 +4,7 @@
 
 ## The SPHERE project
 
-SPHERE v057 and its MIDI variants come from David Antúnez's (FokinoPelvis) project, developed and reviewed with assistance from ChatGPT. This describes the project and its development process; it does not claim exclusive authorship of every routine or asset.
+SPHERE is a musical project by **David Antúnez (FokinoPelvis)**, developed with assistance from ChatGPT. Thanks to the Game Boy music community and the projects listed below.
 
 ## Original MIDI references
 
@@ -30,3 +30,7 @@ References checked on December 4, 2026. If the source files are recovered, prese
 | English Markdown documentation | Translation of this repository's Spanish documentation; the Spanish versions remain available. |
 
 The ROM bytes have not been modified. SHA256SUMS identifies the distributed files. The source files referenced in the original manual were absent from the recovered ZIPs: this is a distribution of ROMs and documentation, not a reproducible build package.
+
+## Checks for this release
+
+Startup and the visual response to A were checked in PyBoy for v057 and CH5 POLY. External MIDI hardware testing was not repeated for this release. No new license has been assigned to the distributed materials.

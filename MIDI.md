@@ -44,8 +44,8 @@ Pitch bend: approximately ±2 semitones. CC1: vibrato. CC64: sustain. CC120/123:
 
 ## CH5 variants
 
-The November 24, 2026 delivery describes CH5_POLY as enabling MIDI at startup, using channel 5, and supporting three simultaneous notes without scale remapping. The project owner reports correct operation. Use ArduinoBoy in mGB mode with your existing compatible setup. **The ring-based mapping above belongs to the base v057 ROM and does not apply to CH5_POLY.** CH5 is retained as the earlier version.
+CH5_POLY is the version to choose if you want to play chords on a MIDI keyboard. It starts with MIDI enabled and uses channel 5 for up to three simultaneous notes, without scale remapping. Use ArduinoBoy in mGB mode with your existing compatible setup. **The ring-based mapping above belongs to the base v057 ROM and does not apply to CH5_POLY.** CH5 is retained as the earlier version.
 
 ## No sound or missing chord notes?
 
-Check M input mode, exit the mixer, check your controller's channel and volume, and select ALL in the mixer. Try one note first, then three; record the ROM, interface, firmware and notes used if reporting an issue. The three tonal channels are shared with live playing and the looper, so polyphony is limited. The owner's working setup is not identified here by a specific interface model.
+Check M input mode, exit the mixer, check your controller's channel and volume, and select ALL in the mixer. Try one note first, then three; record the ROM, interface, firmware and notes used if reporting an issue. The three tonal channels are shared with live playing and the looper, so polyphony is limited.

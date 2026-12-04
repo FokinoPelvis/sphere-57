@@ -44,8 +44,8 @@ Pitch bend: aproximadamente ±2 semitonos. CC1: vibrato. CC64: sostenido. CC120/
 
 ## Variantes CH5
 
-CH5_POLY es la variante descrita en la entrega del 24 de noviembre de 2026 como MIDI desde el arranque, canal 5 y tres notas simultáneas sin remapeo de escalas. El usuario confirma que la ROM funciona correctamente. Utiliza ArduinoBoy en modo mGB con el montaje compatible que ya uses. El mapeo por anillos de la tabla anterior pertenece a la v057 base y no debe aplicarse a CH5_POLY. Se conserva CH5 como versión anterior.
+Elige CH5_POLY si quieres tocar acordes con un teclado MIDI. Arranca con MIDI activado y utiliza el canal 5 para tocar hasta tres notas simultáneas, sin remapearlas según la escala. Utiliza ArduinoBoy en modo mGB con el montaje compatible que ya uses. El mapeo por anillos de la tabla anterior pertenece a la v057 base y no debe aplicarse a CH5_POLY. Se conserva CH5 como versión anterior.
 
 ## Si no suena o no hace un acorde
 
-Comprueba M, salida del mezclador, canal del emisor, volumen y ALL. Prueba primero una nota y después tres; anota ROM, interfaz, firmware y notas usadas. Los tres canales tonales se comparten con el directo y el looper: no hay polifonía ilimitada. La confirmación de funcionamiento del usuario no identifica aquí un modelo concreto de interfaz.
+Comprueba M, salida del mezclador, canal del emisor, volumen y ALL. Prueba primero una nota y después tres; anota ROM, interfaz, firmware y notas usadas. Los tres canales tonales se comparten con el directo y el looper: no hay polifonía ilimitada.

@@ -1,18 +1,40 @@
-# SPHERE 57 — a musical instrument for Game Boy
+# SPHERE 57 — make music on your Game Boy
 
 **English** | [Español](README.es.md)
 
-Play notes, chords and arpeggios, explore sounds and effects, and record short performances with the looper. This repository includes SPHERE v057 and its MIDI CH5 variants.
+SPHERE turns your Game Boy into a small musical instrument. Pick a sound, hold A and move around the circle of notes. Try a melody, turn it into a chord, add an echo, or let an arpeggio play the notes one after another.
 
-![SPHERE v057 running](SPHERE_v057_PS2_tocando.png)
+The idea is to make music by playing and listening. You do not need to read sheet music to get started: choose a scale, explore its notes and hear how the same phrase changes with different chords and sounds. It is a way to improvise, try out musical ideas and enjoy the Game Boy's sound.
+
+You can record a short phrase, loop it and play over it. If you prefer piano keys, the MIDI version lets you play through a compatible ArduinoBoy interface, including three-note chords on MIDI channel 5.
+
+![Playing SPHERE on Game Boy](SPHERE_v057_PS2_tocando.png)
+
+## Start with a note, then try a chord
+
+Hold **A** and use **Left/Right** to move between notes. **Up/Down** changes the octave. Take your time: a few notes are enough to start a melody.
+
+Now use **B + Up/Down** to choose a chord or arpeggio, then play again. Try a major chord, switch to minor and listen to the difference. A chord plays notes together; an arpeggio plays them in a sequence. Moving the root note lets you try different chord progressions with the same controls.
+
+Tap **SELECT** to explore another ring or scale. Change the instrument with **B + Left/Right**, or tap **B** to try an effect. Echo adds repetitions; Slide makes the pitch glide. A simple phrase can feel quite different with a new sound.
+
+## A few things to try
+
+- **Explore chords:** play a short melody, then try it with major, minor or suspended chords.
+- **Play with arpeggios:** hold a note and listen to the pattern, then move to another root or octave.
+- **Build a loop:** hold START to begin recording, play a phrase and tap START to finish. Tap START to play it back; hold START again to add a layer.
+- **Make your own sounds:** combine an instrument, chord and effect, then hold SELECT while it is sounding to capture a custom sound.
+- **Use a MIDI keyboard:** choose CH5 POLY and play up to three notes together through a compatible ArduinoBoy in mGB mode.
+
+The looper and live playing share the Game Boy's sound channels. Keeping a part simple can leave more room for the next one.
 
 ## Downloads
 
 | ROM | Description |
 | --- | --- |
-| [SPHERE v057](SPHERE_v057_PS2.gb) | Unified version with button controls, PS/2, MIDI and infrared input on Game Boy Color. PS2 is the preserved original filename suffix. |
+| [SPHERE v057](SPHERE_v057_PS2.gb) | Start here to play with the console's buttons. Also includes PS/2, MIDI and infrared input on Game Boy Color. |
 | [MIDI CH5](SPHERE_v057_MIDI_CH5.gb) | Earlier MIDI channel 5 variant. |
-| [MIDI CH5 POLY](SPHERE_v057_MIDI_CH5_POLY.gb) | Channel 5 polyphonic variant; working operation reported by the project owner. |
+| [MIDI CH5 POLY](SPHERE_v057_MIDI_CH5_POLY.gb) | For playing with a MIDI keyboard: MIDI enabled at startup, channel 5 and up to three simultaneous notes. |
 
 [MIDI guide](MIDI.md) · [Full original manual — Spanish PDF](SPHERE_v057_Manual_ES.pdf) · [Original IR and startup notes — Spanish](SPHERE_v057_IR_LEEME.txt)
 
@@ -50,18 +72,16 @@ The ROM is 2 MiB; the musical save file is 128 KiB. Back up your SAV before upda
 
 ## Screenshots
 
-Actual ROM captures from PyBoy, enlarged 4× using nearest-neighbor scaling. These show emulator output, not tests of the external MIDI interface.
+Captured in PyBoy and enlarged 4× without smoothing.
 
 | v057 | MIDI CH5 POLY |
 | --- | --- |
 | ![v057](SPHERE_v057_PS2.png) | ![MIDI POLY](SPHERE_v057_MIDI_CH5_POLY.png) |
 
-## Status and scope
+## About this release
 
-Startup and the visual response to the A button were checked in emulation for v057 and MIDI CH5 POLY. The project owner reports that the ROM works correctly. Physical MIDI testing was not repeated when preparing this repository. The original manual covers v057; see the MIDI guide for the documented CH5_POLY differences.
+The downloads contain the ready-to-play ROMs. Source code is not included. The original PDF covers v057; the [MIDI guide](MIDI.md) explains how CH5 POLY differs.
 
-This repository contains compiled ROMs, documentation and screenshots. The recovered ZIP archives did not include v057 source code. No new license has been assigned to these materials.
+## Credits
 
-## Credits and provenance
-
-See [CREDITS.md](CREDITS.md) for the original ArduinoBoy/mGB references by trash80, the provenance of the included files, and the limits of the available attribution evidence.
+A project by **David Antúnez (FokinoPelvis)**. See the [credits and references](CREDITS.md) for ArduinoBoy, mGB and details about this release.
