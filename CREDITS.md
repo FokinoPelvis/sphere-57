@@ -1,29 +1,32 @@
-# Créditos y procedencia
+# Credits and provenance
 
-## Proyecto SPHERE
+**English** | [Español](CREDITS.es.md) · [Home](README.md)
 
-SPHERE v057 y sus variantes MIDI proceden del proyecto de David Antúnez (FokinoPelvis), desarrollado y revisado con asistencia de ChatGPT. Esta atribución describe el proyecto y su proceso; no afirma autoría exclusiva de cada rutina o recurso.
+## The SPHERE project
 
-## Referencias MIDI originales
+SPHERE v057 and its MIDI variants come from David Antúnez's (FokinoPelvis) project, developed and reviewed with assistance from ChatGPT. This describes the project and its development process; it does not claim exclusive authorship of every routine or asset.
 
-| Proyecto / responsable | Referencia original | Relación documentada |
+## Original MIDI references
+
+| Project / contributors | Original reference | Documented relationship |
 | --- | --- | --- |
-| ArduinoBoy — trash80 y colaboradores | https://github.com/trash80/Arduinoboy | Interfaz MIDI por Link; referencia de compatibilidad para el montaje externo. |
-| mGB — trash80 y colaboradores | https://github.com/trash80/mGB | Programa MIDI para Game Boy y referencia del modo mGB utilizado por ArduinoBoy. |
+| ArduinoBoy — trash80 and contributors | https://github.com/trash80/Arduinoboy | MIDI interface over Link; compatibility reference for the external hardware. |
+| mGB — trash80 and contributors | https://github.com/trash80/mGB | Game Boy MIDI program and reference for ArduinoBoy's mGB mode. |
 
-Ambos repositorios identifican GPL-2.0 como licencia. Sus autores conservan los derechos y atribuciones de sus proyectos. Estos enlaces identifican las referencias de compatibilidad: **no demuestran por sí solos que SPHERE copie código de ellos**. Sin las fuentes de SPHERE v057 no se puede atribuir una rutina concreta ni establecer una lista completa de código reutilizado. No se presenta toda SPHERE como obra de trash80 ni se asigna a SPHERE una licencia deducida de esos enlaces.
+Both repositories identify GPL-2.0 as their license. Their authors retain their respective rights and credits. These links establish compatibility references; **they do not, on their own, prove that SPHERE contains copied code from either project**. Without SPHERE v057's source files, specific routines cannot be attributed and a complete list of reused code cannot be established. SPHERE as a whole is not attributed to trash80, and no license for SPHERE is inferred from these links.
 
-Referencias consultadas el 4 de diciembre de 2026. Si se recuperan las fuentes, se deben conservar sus encabezados de autoría y licencias y completar las atribuciones por archivo.
+References checked on December 4, 2026. If the source files are recovered, preserve their author and license notices and complete the attribution file by file.
 
-## Material recuperado
+## Included materials
 
-| Archivo incluido | Procedencia |
+| File | Provenance |
 | --- | --- |
-| SPHERE_v057_PS2.gb | SPHERE_v057.zip conservado en los archivos del proyecto. |
-| SPHERE_v057_MIDI_CH5.gb | SPHERE_v057_MIDI_CH5.zip, entrega del 24 de noviembre de 2026. |
-| SPHERE_v057_MIDI_CH5_POLY.gb | SPHERE_v057_MIDI_CH5_POLY.zip, entrega del 24 de noviembre de 2026. |
-| SPHERE_v057_Manual_ES.pdf | Manual de v057 fechado el 25 de octubre de 2026. |
-| SPHERE_v057_IR_LEEME.txt | Notas originales conservadas de corrección de arranque e infrarrojos. |
-| *.png | Capturas nuevas de las ROM ejecutadas en PyBoy, ampliadas sin suavizado. |
+| SPHERE_v057_PS2.gb | SPHERE_v057.zip preserved in the project archives. |
+| SPHERE_v057_MIDI_CH5.gb | SPHERE_v057_MIDI_CH5.zip, delivered November 24, 2026. |
+| SPHERE_v057_MIDI_CH5_POLY.gb | SPHERE_v057_MIDI_CH5_POLY.zip, delivered November 24, 2026. |
+| SPHERE_v057_Manual_ES.pdf | Original v057 manual dated October 25, 2026. |
+| SPHERE_v057_IR_LEEME.txt | Preserved original notes about startup fixes and infrared input. |
+| *.png | New captures of the ROMs running in PyBoy, enlarged without smoothing. |
+| English Markdown documentation | Translation of this repository's Spanish documentation; the Spanish versions remain available. |
 
-Las ROM se han copiado sin modificar sus bytes. SHA256SUMS permite identificar los archivos distribuidos. Las fuentes mencionadas en el manual no estaban en los ZIP recuperados: este repositorio es una distribución de ROM y documentación, no un paquete de compilación reproducible.
+The ROM bytes have not been modified. SHA256SUMS identifies the distributed files. The source files referenced in the original manual were absent from the recovered ZIPs: this is a distribution of ROMs and documentation, not a reproducible build package.

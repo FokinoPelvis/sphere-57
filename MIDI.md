@@ -1,49 +1,51 @@
-# MIDI con Link / Arduinoboy
+# MIDI with Link / ArduinoBoy
 
-## Material necesario
+**English** | [Español](MIDI.es.md) · [Home](README.md)
 
-- Game Boy compatible y flashcart con la ROM.
-- Interfaz Link/Arduinoboy compatible con el protocolo de SPHERE.
-- Teclado o emisor MIDI y sus conexiones correspondientes.
+## What you need
 
-El teclado MIDI no se conecta directamente al puerto Link. Si tu interfaz ya funciona con la ROM, no necesitas cambiar su firmware para usar estos archivos.
+- A compatible Game Boy and a flash cartridge containing the ROM.
+- A Link/ArduinoBoy interface compatible with SPHERE's protocol.
+- A MIDI keyboard or other MIDI source, with the appropriate connections.
 
-## Activar la entrada
+A MIDI keyboard does not connect directly to the Link port. If your interface already works with the ROM, you do not need to change its firmware to use these files.
 
-1. Arranca la ROM.
-2. Mantén START + SELECT aproximadamente medio segundo.
-3. Suelta ambos botones al entrar en el mezclador.
-4. Pulsa SELECT hasta que aparezca **M**.
-5. Pulsa B para salir. Vuelve a pulsar las teclas MIDI después de salir.
-6. Selecciona canal MIDI 5 en el emisor para probar la asignación polifónica documentada en v057. Los canales 1, 2 y 3 usan asignación directa según el manual.
+## Enable MIDI input in the base v057 ROM
 
-## Mapeo descrito por el manual de v057
+1. Start the ROM.
+2. Hold START + SELECT for about half a second.
+3. Release both buttons when the mixer opens.
+4. Press SELECT until **M** appears.
+5. Press B to exit. Press your MIDI keys again after leaving the mixer.
+6. Select MIDI channel 5 on your controller to try the polyphonic allocation described in the v057 manual. Channels 1, 2 and 3 use direct allocation according to that manual.
 
-El reparto se repite cada 24 semitonos; la referencia es MIDI 60–83. MIDI 60–71 recorre las notas del anillo en la octava visible. No siempre equivale a una correspondencia cromática: depende del anillo seleccionado.
+## Mapping described in the v057 manual
 
-MIDI 72–83 selecciona arpegios sobre la última raíz inferior, o la nota seleccionada si no hay raíz previa:
+The mapping repeats every 24 semitones, using MIDI 60–83 as its reference. MIDI 60–71 steps through the ring's notes in the displayed octave. This is not always a chromatic mapping: it depends on the selected ring.
 
-| Nota MIDI | Arpegio |
+MIDI 72–83 selects arpeggios based on the last root played in the lower range, or the selected note if no previous root is available:
+
+| MIDI note | Arpeggio |
 | --- | --- |
-| 72 | Mayor |
-| 73 | Menor |
+| 72 | Major |
+| 73 | Minor |
 | 74 | Sus2 |
 | 75 | Sus4 |
-| 76 | Quinta |
-| 77 | Mayor6 |
-| 78 | Menor6 |
-| 79 | Dominante7 |
-| 80 | Mayor7 |
-| 81 | Menor7 |
-| 82 | Disminuido |
-| 83 | Aumentado |
+| 76 | Fifth |
+| 77 | Major sixth |
+| 78 | Minor sixth |
+| 79 | Dominant seventh |
+| 80 | Major seventh |
+| 81 | Minor seventh |
+| 82 | Diminished |
+| 83 | Augmented |
 
-Pitch bend: aproximadamente ±2 semitonos. CC1: vibrato. CC64: sostenido. CC120/123: parar notas. La respuesta a velocidad depende del instrumento y efecto.
+Pitch bend: approximately ±2 semitones. CC1: vibrato. CC64: sustain. CC120/123: stop notes. Velocity response depends on the instrument and effect.
 
-## Variantes CH5
+## CH5 variants
 
-CH5_POLY es la variante descrita en la entrega del 24 de noviembre de 2026 como MIDI desde el arranque, canal 5 y tres notas simultáneas sin remapeo de escalas. El usuario confirma que la ROM funciona correctamente. Utiliza ArduinoBoy en modo mGB con el montaje compatible que ya uses. El mapeo por anillos de la tabla anterior pertenece a la v057 base y no debe aplicarse a CH5_POLY. Se conserva CH5 como versión anterior.
+The November 24, 2026 delivery describes CH5_POLY as enabling MIDI at startup, using channel 5, and supporting three simultaneous notes without scale remapping. The project owner reports correct operation. Use ArduinoBoy in mGB mode with your existing compatible setup. **The ring-based mapping above belongs to the base v057 ROM and does not apply to CH5_POLY.** CH5 is retained as the earlier version.
 
-## Si no suena o no hace un acorde
+## No sound or missing chord notes?
 
-Comprueba M, salida del mezclador, canal del emisor, volumen y ALL. Prueba primero una nota y después tres; anota ROM, interfaz, firmware y notas usadas. Los tres canales tonales se comparten con el directo y el looper: no hay polifonía ilimitada. La confirmación de funcionamiento del usuario no identifica aquí un modelo concreto de interfaz.
+Check M input mode, exit the mixer, check your controller's channel and volume, and select ALL in the mixer. Try one note first, then three; record the ROM, interface, firmware and notes used if reporting an issue. The three tonal channels are shared with live playing and the looper, so polyphony is limited. The owner's working setup is not identified here by a specific interface model.
