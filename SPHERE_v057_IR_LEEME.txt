@@ -1,0 +1,92 @@
+SPHERE v057 — CORRECCION DE ARRANQUE
+
+Corrige una dependencia de memoria sin inicializar detectada al investigar
+la pantalla corrupta de arranque en Chromatic. Antes del primer Render se
+podia restaurar una superficie de acordes cuyo contador y registros aun no
+habian sido inicializados. La v056 tambien fallo al inyectarle WRAM aleatoria.
+Esto demuestra un fallo de inicializacion; no confirma por si solo la causa
+exacta de la foto ni sustituye la prueba de esta ROM en la Chromatic.
+
+Cambios:
+- LCD apagado de forma segura; admite arrancar con LCD ya apagado.
+- Timer e interrupciones detenidos antes de preparar memoria.
+- Bancos MBC5 y WRAM/VRAM fijados explicitamente antes de usarlos.
+- Limpieza de WRAM C000-DFFF y ambos bancos VRAM antes del primer dibujo.
+- La limpieza se ejecuta sin CALL/pila y sin escribir en SRAM.
+- Deteccion del banco VRAM por su bit funcional, sin exigir bits reservados.
+- Conserva mando IR, nota/acordes, controles y giro 180 grados del boton 21.
+
+Pruebas: 16 arranques con WRAM/VRAM aleatorias, distintos bancos iniciales,
+LCD encendido/apagado y modelos DMG/CGB. Los 16 llegan a pantalla musical y
+permiten tocar. Canarios SRAM en los 16 bancos intactos durante la limpieza.
+Pasan IR 21 teclas, rotacion exacta de pantalla, mezclador, MIDI/PS2, controles,
+arpegios, prioridad live y triangulos. Hardware Chromatic pendiente de prueba.
+
+USO: sustituye la ROM por SPHERE_v057.gb. Conserva tu SAV; no lo borres ni lo
+sustituyas por el SRM del capturador. El mando se activa igual: START+SELECT
+mantenidos, soltar, SELECT hasta I, B para salir. Arranca en N y sin giro.
+
+
+SPHERE v057 — MANDO INFRARROJO — EXPERIMENTAL
+
+ACTIVAR
+1. Arranca SPHERE_v057.gb en una Game Boy Color con sensor IR funcional.
+2. Mantén START+SELECT aproximadamente medio segundo y suelta ambos.
+3. En el mezclador de canales pulsa SELECT hasta ver I a su izquierda.
+   En Color el ciclo es N -> I -> K -> M -> N.
+   N: normal; I: infrarrojos; K: teclado PS/2; M: MIDI.
+4. Pulsa B para volver a tocar. Apunta el mando al sensor superior.
+
+Los 21 códigos ya están integrados: NO copies el SRM del capturador como
+SAV de SPHERE. Conserva tu SAV musical habitual. La ROM ocupa 2 MiB.
+Al arrancar se selecciona N. IR no se ofrece en DMG ni GBA.
+Los dos archivos de ROM (normal y PS2) contienen la misma versión unificada.
+
+ASIGNACION DEL MANDO
+01 Do             02 Do#             03 Acorde -
+04 Re             05 Re#             06 Acorde +
+07 Mi             08 Octava -        09 Instrumento -
+10 Fa             11 Fa#             12 Instrumento +
+13 Sol            14 Sol#            15 Circulo / forma
+16 La             17 La#             18 FX
+19 Si             20 Octava +        21 Girar pantalla 180 grados
+
+Las notas corresponden a la octava seleccionada. Los botones de nota conservan
+su identidad cromatica aunque el anillo muestre un subconjunto; no se reasignan
+a otra nota por cambiar de forma. Se aplican el acorde/arpegio e instrumento
+seleccionados del motor. Una tecla toca una nota raiz, con su armonizacion.
+
+Las repeticiones del mando mantienen la nota. Al dejar de recibir repeticiones
+la nota se suelta por timeout; el mando no envia un evento de soltar.
+Acorde, instrumento, forma, octava y FX cambian una sola vez por pulsacion;
+suelta brevemente antes de pulsar otra vez el mismo boton.
+No se pueden interpretar varias teclas simultaneas de este mando como un piano.
+El boton 21 alterna pantalla normal / boca abajo (180 grados). No reinicia
+la sesion ni cambia instrumento, nota, acorde, FX, grabacion o modo de entrada.
+Gira tambien letras, indicadores, halos, superficies y mezclador. La cruceta
+conserva sus funciones musicales. Al apagar/reiniciar vuelve a orientacion normal.
+El mezclador pausa la entrada del mando igual que MIDI/PS2.
+
+LIMITACIONES DE ESTA PRIMERA VERSION
+El receptor captura 78,125 ms de muestras con interrupciones suspendidas y
+luego decodifica. Durante ese intervalo se detienen las actualizaciones de
+animacion, arpegios, secuenciador y efectos. El hardware de sonido conserva
+sus registros; sus envolventes fisicas pueden seguir evolucionando.
+Por ello no es aun una entrada transparente para interpretar sobre un loop.
+Las 21 capturas reales han dado respuesta en 7-8 fotogramas de emulacion
+(aprox. 117-134 ms) desde el inicio de recepcion estando el receptor libre.
+No es una garantia de latencia en hardware. Si el primer mensaje llega durante
+un redibujado, puede perderse: suelta y vuelve a pulsar cuando termine el giro.
+La suelta usa 12 ticks de video procesados, por lo que las capturas y el trabajo
+del motor pueden alargarla. El ruido optico puede provocar capturas fallidas.
+
+VALIDACION
+Se han inyectado las 21 señales de IR21_CGB_v001(4).srm en las lecturas del
+registro IR de la ROM ejecutada en PyBoy. Se comprueban codigo, accion musical,
+liberacion, repeticion y que no avancen los acordes al mantener un boton.
+Se rechazan señal continua, silencio, codigo desconocido e integridad incorrecta.
+Pasan pruebas de mezclador, MIDI, PS2, controles, acordes, prioridad live y
+triangulos en DMG y CGB. Esto NO sustituye probar el mando con esta ROM en GBC.
+
+No se ha alterado el formato del SAV musical (128 KiB). Las muestras IR se
+procesan en WRAM de Color y no se escriben en SRAM.
